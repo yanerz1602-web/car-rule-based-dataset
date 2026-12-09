@@ -1,0 +1,58 @@
+R1: IF safety == high AND buying == low AND lug_boot == big AND persons >= 4 AND maint <= high THEN vgood
+R2: IF safety == high AND buying == med AND maint == low AND lug_boot == big AND persons >= 4 THEN vgood
+R3: IF safety == high AND buying == med AND maint == med AND lug_boot == big AND persons >= 4 THEN vgood
+R4: IF safety == high AND lug_boot == med AND buying == low AND persons == more AND maint <= high AND doors >= 3 THEN vgood
+R5: IF safety == high AND lug_boot == med AND buying == med AND maint == low AND persons == more AND doors >= 3 THEN vgood
+R6: IF safety == high AND lug_boot == med AND buying == low AND persons == 4 AND doors >= 4 AND maint <= high THEN vgood
+R7: IF buying == med AND safety == high AND maint == med AND lug_boot == med AND persons == more AND doors >= 3 THEN vgood
+R8: IF buying == med AND safety == high AND persons == 4 AND maint == low AND doors >= 4 AND lug_boot == med THEN vgood
+R9: IF buying == med AND maint == med AND safety == high AND persons == 4 AND doors >= 4 AND lug_boot == med THEN vgood
+R10: IF buying == low AND maint == low AND safety == high AND persons == 4 THEN good
+R11: IF buying == low AND maint == med AND safety == high AND persons == 4 THEN good
+R12: IF maint == low AND buying == med AND safety == high AND persons == 4 THEN good
+R13: IF buying == low AND maint == low AND persons == more AND safety == high AND doors >= 3 THEN good
+R14: IF buying == low AND maint == med AND persons == more AND safety == high AND doors >= 3 THEN good
+R15: IF maint == low AND buying == med AND persons == more AND safety == high AND doors >= 3 THEN good
+R16: IF buying == low AND safety == med AND maint == low AND lug_boot == big AND persons >= 4 THEN good
+R17: IF buying == low AND maint == med AND safety == med AND lug_boot == big AND persons >= 4 THEN good
+R18: IF maint == low AND buying == med AND safety == med AND lug_boot == big AND persons >= 4 THEN good
+R19: IF buying == low AND lug_boot == med AND maint == low AND persons == more AND safety >= med AND doors >= 3 THEN good
+R20: IF lug_boot == med AND buying == low AND maint == med AND persons == more AND safety >= med AND doors >= 3 THEN good
+R21: IF maint == low AND buying == med AND lug_boot == med AND persons == more AND safety >= med AND doors >= 3 THEN good
+R22: IF buying == low AND lug_boot == med AND maint == low AND persons == 4 AND doors >= 4 AND safety == med THEN good
+R23: IF lug_boot == med AND buying == low AND maint == med AND persons == 4 AND doors >= 4 AND safety == med THEN good
+R24: IF maint == low AND buying == med AND lug_boot == med AND persons == 4 AND doors >= 4 AND safety == med THEN good
+R25: IF doors == 2 AND buying == low AND safety == high AND maint == low AND persons >= 4 AND lug_boot == med THEN good
+R26: IF doors == 2 AND safety == high AND buying == low AND maint == med AND persons >= 4 AND lug_boot == med THEN good
+R27: IF maint == low AND buying == med AND safety == high AND persons >= 4 AND lug_boot == med THEN good
+R28: IF safety == high AND persons == 4 AND maint <= med THEN acc
+R29: IF persons == more AND safety == high AND maint <= med AND doors >= 3 THEN acc
+R30: IF safety == med AND persons == more AND lug_boot == big AND buying <= med THEN acc
+R31: IF persons == 4 AND safety == high AND buying <= med THEN acc
+R32: IF safety == med AND persons == 4 AND buying == low AND maint <= high THEN acc
+R33: IF persons == more AND safety == high AND buying == med AND doors >= 3 THEN acc
+R34: IF safety == med AND persons == more AND buying == low AND lug_boot == med AND maint <= high THEN acc
+R35: IF safety == med AND persons == more AND maint == med AND lug_boot == big THEN acc
+R36: IF safety == med AND persons == 4 AND lug_boot == big AND maint <= med THEN acc
+R37: IF persons == more AND safety == high AND buying == low AND doors >= 3 THEN acc
+R38: IF safety == med AND persons == more AND maint == low AND lug_boot == big THEN acc
+R39: IF safety == med AND buying == med AND persons == 4 AND maint <= med THEN acc
+R40: IF persons == more AND safety == med AND buying == low AND doors >= 3 AND maint <= high THEN acc
+R41: IF persons == more AND safety == high AND buying == med AND lug_boot >= med THEN acc
+R42: IF safety == med AND persons == more AND lug_boot == med AND buying == med AND doors >= 3 THEN acc
+R43: IF safety == med AND persons == 4 AND lug_boot == big AND buying <= med THEN acc
+R44: IF persons == more AND safety == high AND buying == high AND maint == high AND doors >= 3 THEN acc
+R45: IF safety == med AND persons == more AND lug_boot == med AND maint <= med AND doors >= 3 THEN acc
+R46: IF buying == high AND maint == high AND safety == high AND persons == 4 THEN acc
+R47: IF safety == med AND persons == 4 AND lug_boot == med AND doors >= 4 AND maint <= med THEN acc
+R48: IF persons == more AND safety == high AND maint <= med AND lug_boot >= med THEN acc
+R49: IF safety == med AND persons == more AND buying == med AND maint <= med AND doors >= 3 THEN acc
+R50: IF safety == med AND maint == high AND buying == high AND lug_boot == big AND persons >= 4 THEN acc
+R51: IF lug_boot == med AND safety == med AND persons == more AND buying == low AND doors >= 3 THEN acc
+R52: IF lug_boot == med AND safety == med AND persons == 4 AND doors >= 4 AND buying <= med THEN acc
+R53: IF persons == more AND safety == high AND buying == low AND lug_boot >= med THEN acc
+R54: IF maint == high AND buying == high AND persons == more AND safety == high AND lug_boot >= med THEN acc
+R55: IF safety == med AND persons == more AND lug_boot == med AND buying == med AND maint <= med THEN acc
+R56: IF maint == high AND buying == high AND lug_boot == med AND safety == med AND persons == more AND doors >= 3 THEN acc
+R57: IF persons == 4 AND maint == high AND buying == high AND lug_boot == med AND doors >= 4 AND safety == med THEN acc
+DEFAULT: unacc
