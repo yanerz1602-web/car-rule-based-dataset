@@ -18,7 +18,32 @@ import expert_system
 import rule_induction as ri
 
 LABELS = ["unacc", "acc", "good", "vgood"]
-df = pd.read_csv("car.csv", dtype=str)
+# Finds the Car Evaluation file on Kaggle (/kaggle/input/...) or in the current folder.
+import glob, os
+COLS = ["buying", "maint", "doors", "persons", "lug_boot", "safety", "class"]
+files = [f for f in glob.glob("/kaggle/input/**/*", recursive=True) + glob.glob("*")
+         if os.path.isfile(f) and "car" in os.path.basename(f).lower()
+         and f.lower().endswith((".csv", ".data", ".txt"))]
+if not files:
+    seen = glob.glob("/kaggle/input/**/*", recursive=True)
+    raise FileNotFoundError(
+        "No car data file found. Add the Car Evaluation dataset with 'Add Input' "
+        "(right-hand panel), or upload car_evaluation.csv. Files visible to the notebook: "
+        + (str(seen[:20]) if seen else "none (no dataset attached)"))
+path = files[0]
+print("Using data file:", path)
+with open(path) as fh:
+    has_header = fh.readline().lower().startswith("buying")
+df = pd.read_csv(path, header=0 if has_header else None, names=COLS, dtype=str,
+                 on_bad_lines="skip")
+# Remove any incomplete or invalid rows (e.g. a stray blank or partial line in the file).
+before = len(df)
+df = df.dropna()
+df = df[df["class"].isin(["unacc", "acc", "good", "vgood"])].reset_index(drop=True)
+if len(df) != before:
+    print(f"Removed {before - len(df)} incomplete row(s) from the file.")
+assert len(df) == 1728, f"Expected 1,728 rows but found {len(df)}; check the data file."
+print(df.shape, df["class"].value_counts().to_dict())
 rows, y = df.drop(columns="class").to_dict("records"), df["class"].to_numpy()
 expert = np.array([expert_system.classify(r)[0] for r in rows])
 
@@ -105,4 +130,4 @@ plt.plot(x, [c[5] for c in curve], "s--", label="Expert system")
 plt.xlabel("Training instances"); plt.ylabel("Macro F1 on held-out data")
 plt.ylim(0, 1); plt.grid(alpha=.3); plt.legend(); plt.tight_layout()
 plt.savefig("learning_curve.png", dpi=200)
-print(json.dumps(results))
+print(json.dumps(results, indent=1))
